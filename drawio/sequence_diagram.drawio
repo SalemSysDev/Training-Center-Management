@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" modified="2023-12-17T12:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.5.0 Safari/537.36" etag="random" version="21.6.8" type="device">
+  <diagram id="seq_enrollment" name="Enrollment Sequence">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Lifelines -->
+        <mxCell id="actor" value="Employee" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="50" y="40" width="20" height="500" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="boundary" value="Enrollment UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="200" y="40" width="100" height="500" as="geometry" />
+        </mxCell>
+
+        <mxCell id="control" value="System Logic" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="400" y="40" width="100" height="500" as="geometry" />
+        </mxCell>
+
+        <mxCell id="entity" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="1">
+          <mxGeometry x="600" y="40" width="100" height="500" as="geometry" />
+        </mxCell>
+
+        <!-- Messages -->
+        <!-- 1. Select Student & Course -->
+        <mxCell id="msg1" value="Select Student &amp; Course" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1" source="actor" target="boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="60" y="120" as="sourcePoint" />
+            <mxPoint x="250" y="120" as="targetPoint" />
+            <Array as="points">
+                <mxPoint x="150" y="120"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 2. Submit Enrollment -->
+        <mxCell id="msg2" value="Submit Enrollment" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1" source="boundary" target="control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="250" y="160" as="sourcePoint" />
+            <mxPoint x="450" y="160" as="targetPoint" />
+             <Array as="points">
+                <mxPoint x="350" y="160"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 3. Check Capacity -->
+        <mxCell id="msg3" value="Check Course Capacity" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1" source="control" target="entity">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="200" as="sourcePoint" />
+            <mxPoint x="650" y="200" as="targetPoint" />
+             <Array as="points">
+                <mxPoint x="550" y="200"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 4. Return Capacity -->
+        <mxCell id="msg4" value="Capacity OK" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="1" source="entity" target="control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="650" y="240" as="sourcePoint" />
+            <mxPoint x="450" y="240" as="targetPoint" />
+             <Array as="points">
+                <mxPoint x="550" y="240"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. Insert Enrollment -->
+        <mxCell id="msg5" value="Insert Enrollment Record" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="1" source="control" target="entity">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="280" as="sourcePoint" />
+            <mxPoint x="650" y="280" as="targetPoint" />
+             <Array as="points">
+                <mxPoint x="550" y="280"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. Confirm Insert -->
+        <mxCell id="msg6" value="Success" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="1" source="entity" target="control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="650" y="320" as="sourcePoint" />
+            <mxPoint x="450" y="320" as="targetPoint" />
+             <Array as="points">
+                <mxPoint x="550" y="320"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 7. Show Success -->
+        <mxCell id="msg7" value="Show Success Message" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="1" source="control" target="boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="360" as="sourcePoint" />
+            <mxPoint x="250" y="360" as="targetPoint" />
+             <Array as="points">
+                <mxPoint x="350" y="360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq_admin_course" name="Admin - Add Course">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="a_0" />
+        <mxCell id="a_1" parent="a_0" />
+        
+        <mxCell id="a_actor" value="Admin" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="a_1">
+          <mxGeometry x="50" y="40" width="20" height="400" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="a_boundary" value="Course Mgmt UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="a_1">
+          <mxGeometry x="200" y="40" width="100" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_control" value="System Logic" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="a_1">
+          <mxGeometry x="400" y="40" width="100" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_entity" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="a_1">
+          <mxGeometry x="600" y="40" width="100" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="a_msg1" value="Enter Course Details" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="a_1" source="a_actor" target="a_boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="60" y="100" as="sourcePoint" />
+            <mxPoint x="250" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_msg2" value="Save Course" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="a_1" source="a_boundary" target="a_control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="250" y="140" as="sourcePoint" />
+            <mxPoint x="450" y="140" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_msg3" value="Validate Data" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="a_1" source="a_control" target="a_control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="160" as="sourcePoint" />
+            <mxPoint x="460" y="190" as="targetPoint" />
+            <Array as="points">
+                <mxPoint x="500" y="160"/>
+                <mxPoint x="500" y="190"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_msg4" value="Insert Course" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="a_1" source="a_control" target="a_entity">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="220" as="sourcePoint" />
+            <mxPoint x="650" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_msg5" value="Success" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="a_1" source="a_entity" target="a_control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="650" y="260" as="sourcePoint" />
+            <mxPoint x="450" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="a_msg6" value="Show Confirmation" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="a_1" source="a_control" target="a_boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="300" as="sourcePoint" />
+            <mxPoint x="250" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq_trainer_attend" name="Trainer - Attendance">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="t_0" />
+        <mxCell id="t_1" parent="t_0" />
+        
+        <mxCell id="t_actor" value="Trainer" style="shape=umlLifeline;participant=umlActor;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="t_1">
+          <mxGeometry x="50" y="40" width="20" height="400" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="t_boundary" value="Attendance UI" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="t_1">
+          <mxGeometry x="200" y="40" width="100" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_control" value="System Logic" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="t_1">
+          <mxGeometry x="400" y="40" width="100" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_entity" value="Database" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;verticalAlign=top;spacingTop=36;outlineConnect=0;" vertex="1" parent="t_1">
+          <mxGeometry x="600" y="40" width="100" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t_msg1" value="Select Course &amp; Date" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="t_1" source="t_actor" target="t_boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="60" y="100" as="sourcePoint" />
+            <mxPoint x="250" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg2" value="Get Student List" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="t_1" source="t_boundary" target="t_control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="250" y="130" as="sourcePoint" />
+            <mxPoint x="450" y="130" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg3" value="Fetch Enrollments" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="t_1" source="t_control" target="t_entity">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="160" as="sourcePoint" />
+            <mxPoint x="650" y="160" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg4" value="Return List" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="t_1" source="t_entity" target="t_control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="650" y="190" as="sourcePoint" />
+            <mxPoint x="450" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg5" value="Display List" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;rounded=0;" edge="1" parent="t_1" source="t_control" target="t_boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="220" as="sourcePoint" />
+            <mxPoint x="250" y="220" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg6" value="Mark Status (Present/Absent)" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="t_1" source="t_actor" target="t_boundary">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="60" y="260" as="sourcePoint" />
+            <mxPoint x="250" y="260" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg7" value="Save Attendance" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="t_1" source="t_boundary" target="t_control">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="250" y="300" as="sourcePoint" />
+            <mxPoint x="450" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="t_msg8" value="Insert Records" style="html=1;verticalAlign=bottom;endArrow=block;rounded=0;" edge="1" parent="t_1" source="t_control" target="t_entity">
+          <mxGeometry width="80" relative="1" as="geometry">
+            <mxPoint x="450" y="330" as="sourcePoint" />
+            <mxPoint x="650" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="Electron" modified="2023-12-24T12:00:00.000Z" agent="5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.6.8 Chrome/114.0.5735.289 Electron/25.5.0 Safari/537.36" etag="random" version="21.6.8" type="device">
+  <diagram id="dfd-unified-clear-v2" name="Unified DFD Clear V2">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- NOTE: key styling change is labelBackgroundColor=#FFFFFF to make text readable over lines -->
+
+        <!-- External Entities -->
+        <mxCell id="ent_admin" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_emp" value="Employee" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="300" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_trainer" value="Trainer" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="920" y="300" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ent_student" value="Student" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=3;fontSize=16;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="720" width="150" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Processes -->
+        <mxCell id="proc_manage_std" value="1.0&#xa;Manage&#xa;Students" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="280" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_manage_courses" value="2.0&#xa;Manage&#xa;Courses" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_enroll" value="3.0&#xa;Enrollment" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="280" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_attend" value="4.0&#xa;Attendance &amp;&#xa;Evaluation" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="280" width="120" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_reports" value="5.0&#xa;Reporting" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="120" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- Data Stores -->
+        <mxCell id="ds_students" value="D1 Students" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="300" y="540" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ds_courses" value="D2 Courses" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="200" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ds_enroll" value="D3 Enrollments" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="540" width="130" height="60" as="geometry" />
+        </mxCell>
+         <mxCell id="ds_attend" value="D4 Attendance/Eval" style="shape=partialRectangle;whiteSpace=wrap;html=1;left=0;right=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;strokeWidth=2;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="540" width="130" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- Flows (Black Lines, White Text Background) -->
+        
+        <!-- Employee -> Manage Students -->
+        <mxCell id="f1" value="Student Data" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ent_emp" target="proc_manage_std">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Manage Students -> D1 Students -->
+        <mxCell id="f2" value="Save/Update" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_manage_std" target="ds_students">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        
+        <!-- Admin -> Manage Courses -->
+        <mxCell id="f3" value="Course Details" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ent_admin" target="proc_manage_courses">
+            <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="200" y="100" /><mxPoint x="200" y="100" /></Array>
+            </mxGeometry>
+        </mxCell>
+        <!-- Manage Courses -> D2 Courses -->
+        <mxCell id="f4" value="Save/Update" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_manage_courses" target="ds_courses">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Employee -> Enrollment -->
+        <mxCell id="f5" value="Register Request" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ent_emp" target="proc_enroll">
+            <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="200" y="340" /><mxPoint x="250" y="340" /></Array>
+            </mxGeometry>
+        </mxCell>
+        <!-- Enrollment -> D1 Students (Read) -->
+        <mxCell id="f6" value="Validate Student" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_enroll" target="ds_students">
+            <mxGeometry relative="1" as="geometry">
+                 <Array as="points"><mxPoint x="530" y="470" /><mxPoint x="360" y="470" /></Array>
+            </mxGeometry>
+        </mxCell>
+        <!-- Enrollment -> D2 Courses (Read Capacity) -->
+        <mxCell id="f7" value="Check Capacity" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_enroll" target="ds_courses">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Enrollment -> D3 Enrollments (Save) -->
+        <mxCell id="f8" value="Save Enrollment" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_enroll" target="ds_enroll">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Trainer -> Attendance -->
+        <mxCell id="f9" value="Attendance Info" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ent_trainer" target="proc_attend">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Attendance -> D3 Enrollments (Verify) -->
+        <mxCell id="f10" value="Verify Student" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_attend" target="ds_enroll">
+            <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="750" y="470" /><mxPoint x="560" y="470" /></Array>
+            </mxGeometry>
+        </mxCell>
+         <!-- Attendance -> D4 Attendance (Save) -->
+         <mxCell id="f11" value="Log Attendance" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_attend" target="ds_attend">
+            <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Reporting -->
+        <!-- Admin -> Reports -->
+        <mxCell id="f12" value="Request Report" style="edgeStyle=orthogonalEdgeStyle;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ent_admin" target="proc_reports">
+            <mxGeometry relative="1" as="geometry">
+                 <Array as="points"><mxPoint x="220" y="100" /><mxPoint x="220" y="100" /></Array>
+            </mxGeometry>
+        </mxCell>
+        <!-- Reports -> D3 Enrollments (Read) -->
+        <mxCell id="f13" value="Fetch Stats" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_reports" target="ds_enroll">
+             <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="450" y="100" /><mxPoint x="450" y="630" /><mxPoint x="560" y="630" /></Array>
+             </mxGeometry>
+        </mxCell>
+        <!-- Reports -> D4 Attendance (Read) -->
+        <mxCell id="f14" value="Fetch Logs" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_reports" target="ds_attend">
+             <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="430" y="100" /><mxPoint x="430" y="650" /><mxPoint x="760" y="650" /></Array>
+             </mxGeometry>
+        </mxCell>
+
+        <!-- Student Interaction -->
+         <mxCell id="f_st1" value="Receive Data" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="proc_attend" target="ent_student">
+            <mxGeometry relative="1" as="geometry">
+                <Array as="points"><mxPoint x="800" y="760" /></Array>
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="f_st2" value="Provide Info" style="edgeStyle=orthogonalEdgeStyle;html=1;dashed=0;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="ent_student" target="proc_manage_std">
+            <mxGeometry relative="1" as="geometry">
+                 <Array as="points"><mxPoint x="400" y="760" /><mxPoint x="400" y="450" /></Array>
+            </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
